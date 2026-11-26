@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cantinho do Café</title>
+<style>
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: #fff;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  /* ===== HEADER / NAV ===== */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid #000;
+  }
+
+  .nav-wrap{
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+
+  .logo-mark{
+    width: 22px; height: 22px;
+    border: 1px solid #000;
+  }
+
+  nav ul{
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a{
+    font-size: 0.9rem;
+  }
+
+  nav a:hover, nav a.active{
+    text-decoration: underline;
+  }
+
+  .nav-cta{
+    border: 1px solid #000;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+  }
+
+  .nav-cta:hover{
+    background: #000;
+    color: #fff;
+  }
+
+  .menu-toggle{
+    display:none;
+    background:#fff;
+    border:1px solid #000;
+    padding:6px 10px;
+    cursor:pointer;
+    font-size:1rem;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 70px 20px 50px;
+    text-align: center;
+  }
+
+  .hero h1{
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0 0 8px;
+    font-weight: bold;
+  }
+
+  .hero .subtitulo{
+    color: #666;
+    font-size: 1rem;
+    margin: 0 0 24px;
+  }
+
+  .hero-actions{
+    display:flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn{
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 10px 20px;
+    border: 1px solid #000;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .btn:hover{
+    background: #000;
+    color: #fff;
+  }
+
+  /* ===== SECTIONS ===== */
+  section{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    scroll-margin-top: 60px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  section:last-of-type{ border-bottom: none; }
+
+  .section-title{
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 0 0 4px;
+  }
+
+  .section-subtitulo{
+    color: #666;
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+  }
+
+  .divider{
+    text-align:center;
+    color: #000;
+    font-weight: bold;
+    margin: 0 0 26px;
+    font-size: 0.95rem;
+  }
+
+  /* Sobre */
+  #sobre .placeholder-box{
+    background: #f2f2f2;
+    border: 1px solid #ccc;
+    padding: 30px;
+    min-height: 140px;
+    color: #666;
+  }
+
+  /* Cardápio */
+  .cardapio-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items:center;
+  }
+
+  .cardapio-lista{
+    list-style: disc;
+    padding: 0 0 0 18px;
+    margin:0;
+  }
+
+  .cardapio-lista li{
+    padding: 6px 0;
+    font-size: 0.95rem;
+  }
+
+  .img-placeholder{
+    aspect-ratio: 4/3;
+    background: #fff;
+    border: 1px solid #000;
+  }
+
+  /* Ambiente */
+  #ambiente{ text-align:center; }
+  #ambiente .texto-ambiente{
+    max-width: 460px;
+    margin: 0 auto 24px;
+    color: #666;
+  }
+  .carrossel-placeholder{
+    max-width: 640px;
+    margin: 0 auto;
+    aspect-ratio: 16/7;
+  }
+
+  /* Contato */
+  .contato-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .contato-lista{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  .contato-lista li{
+    padding: 8px 0;
+    font-size: 0.95rem;
+  }
+
+  footer{
+    border-top: 1px solid #000;
+    padding: 16px;
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 720px){
+    nav ul{
+      position: absolute;
+      top: 100%;
+      left:0; right:0;
+      background: #fff;
+      flex-direction: column;
+      gap:0;
+      display:none;
+      border-bottom: 1px solid #000;
+    }
+    nav ul.open{ display:flex; }
+    nav li{ width:100%; }
+    nav a{
+      display:block;
+      padding: 12px 20px;
+      border-bottom: 1px solid #ccc;
+    }
+    .nav-cta{ display:none; }
+    .menu-toggle{ display:block; }
+
+    .cardapio-grid, .contato-grid{
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">
+      
+      Logo
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">≡</button>
+    <nav>
+      <ul id="navList">
+        <li><a href="#sobre" class="nav-link">Sobre</a></li>
+        <li><a href="#cardapio" class="nav-link">Cardápio</a></li>
+        <li><a href="#ambiente" class="nav-link">Ambiente</a></li>
+        <li><a href="#contato" class="nav-link">Contato</a></li>
+        <li><a href="#contato" class="nav-cta">Pedir Agora</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Cantinho do Café</h1>
+  <p class="subtitulo">Subtítulo</p>
+  <div class="hero-actions">
+    <button class="btn" onclick="document.getElementById('cardapio').scrollIntoView()">Ver Cardápio</button>
+    <button class="btn" onclick="window.open('https://wa.me/5500000000000','_blank')">Whatsapp</button>
+  </div>
+</div>
+
+<section id="sobre">
+  <p class="divider">Sobre</p>
+  <h2 class="section-title">Subtítulo da Seção Sobre</h2>
+  <div class="placeholder-box"><h2>texto da seção sobre</h2></div>
+</section>
+
+<section id="cardapio">
+  <p class="divider">Cardápio</p>
+  <div class="cardapio-grid">
+    <ul class="cardapio-lista">
+      <li>Item 1 do Cardápio</li>
+      <li>Item 2 do Cardápio</li>
+      <li>Item 3 do Cardápio</li>
+      <li>Item 4 do Cardápio</li>
+      <li>Item 5 do Cardápio</li>
+    </ul>
+    <div class="img-placeholder"><h2>Imagens dos items do cardápio</h2></div>
+  </div>
+</section>
+
+<section id="ambiente">
+  <p class="divider">Ambiente</p>
+  <p class="texto-ambiente">Pequeno texto sobre o ambiente</p>
+  <div class="img-placeholder carrossel-placeholder"><h3>Carrossel de imagens do ambiente</h3></div>
+</section>
+
+<section id="contato">
+  <p class="divider">Contato</p>
+  <div class="contato-grid">
+    <ul class="contato-lista">
+      <li>Número de telefone</li>
+      <li>Instagram</li>
+      <li>E-mail</li>
+      <li>Horário de funcionamento</li>
+    </ul>
+    <div class="img-placeholder"><h3>snapshop do mapa do google maps</h3></div>
+  </div>
+</section>
+
+<footer></footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navList = document.getElementById('navList');
+  menuToggle.addEventListener('click', () => {
+    navList.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.nav-link, .nav-cta').forEach(link => {
+    link.addEventListener('click', () => {
+      navList.classList.remove('open');
+    });
+  });
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function onScroll(){
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if(window.scrollY >= top){
+        current = sec.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+
+</body>
+</html>

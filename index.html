@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cantinho do Café — Cafeteria artesanal</title>
+  <meta name="description" content="Cantinho do Café: cafés especiais, doces e salgados artesanais em um ambiente aconchegante. Veja o cardápio, o ambiente e fale com a gente.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Scripts com "defer": executam na ordem, depois que o HTML foi lido -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/validacao.js" defer></script>
+  <script src="assets/js/dados-cardapio.js" defer></script>
+  <script src="assets/js/cardapio.js" defer></script>
+  <script src="assets/js/carrossel.js" defer></script>
+  <script src="assets/js/formulario.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="cabecalho">
+  <div class="nav-wrap">
+    <a href="#inicio" class="logo" aria-label="Cantinho do Café — início">
+      <span class="logo-mark" aria-hidden="true"></span>
+      Cantinho do Café
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navList">
+      <span aria-hidden="true">≡</span>
+    </button>
+
+    <nav aria-label="Navegação principal">
+      <ul id="navList">
+        <li><a href="#sobre" class="nav-link">Sobre</a></li>
+        <li><a href="#cardapio" class="nav-link">Cardápio</a></li>
+        <li><a href="#ambiente" class="nav-link">Ambiente</a></li>
+        <li><a href="#contato" class="nav-link">Contato</a></li>
+        <li><a href="#fale-conosco" class="nav-cta">Pedir Agora</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero" id="inicio">
+    <p class="status-funcionamento" id="statusFuncionamento" aria-live="polite">Verificando horário…</p>
+    <h1>Cantinho do Café</h1>
+    <p class="subtitulo">Café especial, fornada do dia e aquele cantinho pra desacelerar.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primario" href="#cardapio">Ver Cardápio</a>
+      <a class="btn" id="btnWhatsHero" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- ===== SOBRE ===== -->
+  <section id="sobre" aria-labelledby="titulo-sobre">
+    <p class="divider">Sobre</p>
+    <h2 class="section-title" id="titulo-sobre">Um café com cara de casa</h2>
+    <div class="sobre-texto">
+      <p>
+        O Cantinho do Café nasceu da vontade de servir um café bem feito, sem pressa.
+        Trabalhamos com grãos especiais torrados em pequenos lotes e preparamos nossos
+        doces e salgados todos os dias, na nossa cozinha.
+      </p>
+      <p>
+        Seja para um expresso rápido antes do trabalho ou para uma tarde de conversa,
+        tem sempre um lugar esperando por você.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CARDÁPIO ===== -->
+  <section id="cardapio" aria-labelledby="titulo-cardapio">
+    <p class="divider" id="titulo-cardapio">Cardápio</p>
+
+    <div class="filtros" role="group" aria-label="Filtrar cardápio por categoria" id="filtrosCardapio">
+      <!-- botões gerados por cardapio.js -->
+    </div>
+
+    <div class="cardapio-grid">
+      <ul class="cardapio-lista" id="listaCardapio" aria-live="polite">
+        <!-- itens gerados por cardapio.js -->
+      </ul>
+
+      <figure class="cardapio-destaque" id="destaqueCardapio" aria-live="polite">
+        <img id="destaqueImg" src="assets/img/cafe.svg" alt="" width="400" height="300">
+        <figcaption>
+          <strong id="destaqueNome">Escolha um item</strong>
+          <span id="destaqueDescricao">Clique em um item do cardápio para ver os detalhes.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== AMBIENTE ===== -->
+  <section id="ambiente" aria-labelledby="titulo-ambiente">
+    <p class="divider" id="titulo-ambiente">Ambiente</p>
+    <p class="texto-ambiente">
+      Luz natural, mesas de madeira, tomadas para o notebook e um cantinho de leitura.
+    </p>
+
+    <div class="carrossel" id="carrosselAmbiente" role="region" aria-roledescription="carrossel" aria-label="Fotos do ambiente">
+      <div class="carrossel-trilho">
+        <figure class="carrossel-slide" role="group" aria-roledescription="slide" aria-label="1 de 4">
+          <img src="assets/img/ambiente-1.svg" alt="Salão principal com mesas de madeira" width="800" height="350">
+          <figcaption>Salão principal</figcaption>
+        </figure>
+        <figure class="carrossel-slide" role="group" aria-roledescription="slide" aria-label="2 de 4">
+          <img src="assets/img/ambiente-2.svg" alt="Balcão com máquina de expresso" width="800" height="350" loading="lazy">
+          <figcaption>Nosso balcão</figcaption>
+        </figure>
+        <figure class="carrossel-slide" role="group" aria-roledescription="slide" aria-label="3 de 4">
+          <img src="assets/img/ambiente-3.svg" alt="Cantinho de leitura com poltronas" width="800" height="350" loading="lazy">
+          <figcaption>Cantinho de leitura</figcaption>
+        </figure>
+        <figure class="carrossel-slide" role="group" aria-roledescription="slide" aria-label="4 de 4">
+          <img src="assets/img/ambiente-4.svg" alt="Área externa com plantas" width="800" height="350" loading="lazy">
+          <figcaption>Área externa</figcaption>
+        </figure>
+      </div>
+
+      <button class="carrossel-btn anterior" type="button" aria-label="Foto anterior">‹</button>
+      <button class="carrossel-btn proximo" type="button" aria-label="Próxima foto">›</button>
+      <div class="carrossel-pontos" role="group" aria-label="Escolher foto"></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTATO ===== -->
+  <section id="contato" aria-labelledby="titulo-contato">
+    <p class="divider" id="titulo-contato">Contato</p>
+
+    <div class="contato-grid">
+      <div>
+        <ul class="contato-lista">
+          <li><strong>Telefone:</strong> <a id="contatoTelefone" href="#">—</a></li>
+          <li><strong>Instagram:</strong> <a id="contatoInstagram" href="#" target="_blank" rel="noopener">—</a></li>
+          <li><strong>E-mail:</strong> <a id="contatoEmail" href="#">—</a></li>
+          <li><strong>Endereço:</strong> <span id="contatoEndereco">—</span></li>
+        </ul>
+
+        <h3 class="subtitulo-contato">Horário de funcionamento</h3>
+        <table class="tabela-horarios" id="tabelaHorarios">
+          <caption class="sr-only">Horário de funcionamento por dia da semana</caption>
+          <tbody><!-- gerado por main.js --></tbody>
+        </table>
+      </div>
+
+      <div class="mapa">
+        <iframe id="mapaIframe" title="Mapa com a localização do Cantinho do Café"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="btn" id="linkMapa" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+    </div>
+
+    <!-- ===== FORMULÁRIO ===== -->
+    <div class="form-wrap" id="fale-conosco">
+      <h3 class="subtitulo-contato">Fale com a gente</h3>
+      <p class="section-subtitulo">Encomendas, reservas ou dúvidas. Respondemos pelo WhatsApp.</p>
+
+      <form id="formContato" novalidate>
+        <div class="campo">
+          <label for="nome">Nome <span aria-hidden="true">*</span></label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="erro-nome">
+          <p class="erro" id="erro-nome"></p>
+        </div>
+
+        <div class="campo-linha">
+          <div class="campo">
+            <label for="email">E-mail <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="erro-email">
+            <p class="erro" id="erro-email"></p>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone (opcional)</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" aria-describedby="erro-telefone">
+            <p class="erro" id="erro-telefone"></p>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="assunto">Assunto <span aria-hidden="true">*</span></label>
+          <select id="assunto" name="assunto" required aria-describedby="erro-assunto">
+            <option value="">Selecione…</option>
+            <option value="Encomenda">Encomenda</option>
+            <option value="Reserva">Reserva de mesa</option>
+            <option value="Dúvida">Dúvida</option>
+            <option value="Sugestão">Elogio ou sugestão</option>
+          </select>
+          <p class="erro" id="erro-assunto"></p>
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem <span aria-hidden="true">*</span></label>
+          <textarea id="mensagem" name="mensagem" rows="5" maxlength="500" required aria-describedby="erro-mensagem contador-mensagem"></textarea>
+          <div class="campo-rodape">
+            <p class="erro" id="erro-mensagem"></p>
+            <span class="contador" id="contador-mensagem">0/500</span>
+          </div>
+        </div>
+
+        <!-- Campo "isca" contra robôs de spam: fica invisível para pessoas -->
+        <div class="isca" aria-hidden="true">
+          <label for="site">Não preencha</label>
+          <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="obrigatorio-legenda">* campos obrigatórios</p>
+        <button class="btn btn-primario" type="submit">Enviar pelo WhatsApp</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <p>© <span id="anoAtual"></span> Cantinho do Café. Projeto acadêmico.</p>
+</footer>
+
+<a class="whats-flutuante" id="btnWhatsFlutuante" href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<button class="voltar-topo" id="voltarTopo" type="button" aria-label="Voltar ao topo" hidden>↑</button>
+
+</body>
+</html>

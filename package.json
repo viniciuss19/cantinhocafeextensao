@@ -1,0 +1,11 @@
+{
+  "name": "cantinho-do-cafe",
+  "version": "1.0.0",
+  "description": "Landing page da cafeteria Cantinho do Café (projeto acadêmico)",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.cjs\"",
+    "start": "node scripts/servidor.cjs"
+  },
+  "license": "MIT"
+}
